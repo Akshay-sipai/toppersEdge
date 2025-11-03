@@ -1,0 +1,81 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  background: linear-gradient(135deg, $primary-color, $secondary-color);
+  color: white;
+  padding: $spacing-md $spacing-xl;
+  box-shadow: $shadow-md;
+
+  @include flex-between;
+
+  .navbar-brand h1 {
+    font-size: $font-size-2xl;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .navbar-menu {
+    display: flex;
+    list-style: none;
+    gap: $spacing-lg;
+    margin: 0;
+    padding: 0;
+
+    li a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-weight: 500;
+      padding: $spacing-sm $spacing-md;
+      border-radius: $border-radius-sm;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+
+      &.active {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+      }
+    }
+  }
+
+  @media (max-width: $breakpoint-md) {
+    flex-direction: column;
+    gap: $spacing-md;
+
+    .navbar-menu {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+.main-content {
+  flex: 1;
+  padding: $spacing-xl;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.footer {
+  background: $text-primary;
+  color: white;
+  text-align: center;
+  padding: $spacing-lg;
+  margin-top: auto;
+
+  p {
+    margin: 0;
+    font-size: $font-size-sm;
+  }
+}

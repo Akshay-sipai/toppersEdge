@@ -1,0 +1,23 @@
+<div class="settings">
+  <h2 class="page-title">Settings & Employee Management</h2>
+
+  <div class="settings-content">
+    <div class="section">
+      <h3>Add New Employee</h3>
+      <app-employee-form (formSubmit)="onEmployeeSubmit($event)"></app-employee-form>
+    </div>
+
+    <div class="section" *ngIf="successMessage">
+      <div class="alert alert-success">
+        {{ successMessage }}
+      </div>
+    </div>
+
+    <div class="section" *ngIf="errorMessage">
+      <div class="alert alert-error">
+        {{ errorMessage }}
+      </div>
+    </div>
+
+  </div>
+</div>

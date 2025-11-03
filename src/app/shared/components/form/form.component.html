@@ -1,0 +1,114 @@
+<div class="form-container">
+  <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()" class="employee-form">
+    <h2>Add New Employee</h2>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input
+          type="text"
+          id="name"
+          formControlName="name"
+          placeholder="Enter full name"
+          [class.error]="name?.invalid && name?.touched"
+        />
+        <span class="error-message" *ngIf="name?.touched && name?.errors">
+          {{ getErrorMessage('name') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          placeholder="email@company.com"
+          [class.error]="email?.invalid && email?.touched"
+        />
+        <span class="error-message" *ngIf="email?.touched && email?.errors">
+          {{ getErrorMessage('email') }}
+        </span>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="department">Department *</label>
+        <select
+          id="department"
+          formControlName="department"
+          [class.error]="department?.invalid && department?.touched"
+        >
+          <option value="">Select Department</option>
+          <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+        </select>
+        <span class="error-message" *ngIf="department?.touched && department?.errors">
+          {{ getErrorMessage('department') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="position">Position *</label>
+        <input
+          type="text"
+          id="position"
+          formControlName="position"
+          placeholder="Job title"
+          [class.error]="position?.invalid && position?.touched"
+        />
+        <span class="error-message" *ngIf="position?.touched && position?.errors">
+          {{ getErrorMessage('position') }}
+        </span>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="hireDate">Hire Date *</label>
+        <input
+          type="date"
+          id="hireDate"
+          formControlName="hireDate"
+          [class.error]="hireDate?.invalid && hireDate?.touched"
+        />
+        <span class="error-message" *ngIf="hireDate?.touched && hireDate?.errors">
+          {{ getErrorMessage('hireDate') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="performanceScore">Performance Score (0-100) *</label>
+        <input
+          type="number"
+          id="performanceScore"
+          formControlName="performanceScore"
+          min="0"
+          max="100"
+          placeholder="85"
+          [class.error]="performanceScore?.invalid && performanceScore?.touched"
+        />
+        <span class="error-message" *ngIf="performanceScore?.touched && performanceScore?.errors">
+          {{ getErrorMessage('performanceScore') }}
+        </span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="employeeForm.reset()">
+        Reset
+      </button>
+      <button type="submit" class="btn btn-primary" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Submitting...' : 'Add Employee' }}
+      </button>
+    </div>
+
+    <div class="success-message" *ngIf="submitSuccess()">
+      Employee added successfully!
+    </div>
+
+    <div class="error-message" *ngIf="submitError()">
+      {{ submitError() }}
+    </div>
+  </form>
+</div>

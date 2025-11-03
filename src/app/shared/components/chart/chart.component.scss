@@ -1,0 +1,10 @@
+@import '../../../../styles/variables';
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  padding: $spacing-md;
+  background: $background-secondary;
+  border-radius: $border-radius-md;
+  box-shadow: $shadow-sm;
+}

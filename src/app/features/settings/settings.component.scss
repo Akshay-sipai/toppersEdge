@@ -1,0 +1,72 @@
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+
+.settings {
+  .page-title {
+    font-size: $font-size-3xl;
+    color: $text-primary;
+    margin-bottom: $spacing-xl;
+  }
+
+  .settings-content {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section {
+    margin-bottom: $spacing-2xl;
+
+    h3 {
+      font-size: $font-size-xl;
+      color: $text-primary;
+      margin-bottom: $spacing-lg;
+    }
+  }
+
+  .alert {
+    padding: $spacing-md $spacing-lg;
+    border-radius: $border-radius-md;
+    margin-bottom: $spacing-lg;
+
+    &-success {
+      background-color: rgba($success-color, 0.1);
+      color: $success-color;
+      border-left: 4px solid $success-color;
+    }
+
+    &-error {
+      background-color: rgba($error-color, 0.1);
+      color: $error-color;
+      border-left: 4px solid $error-color;
+    }
+  }
+
+  .info-section {
+    background: $background-secondary;
+    padding: $spacing-xl;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-sm;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: $spacing-lg;
+  }
+
+  .info-item {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+
+    strong {
+      color: $text-secondary;
+      font-size: $font-size-sm;
+    }
+
+    span {
+      color: $text-primary;
+      font-size: $font-size-base;
+    }
+  }
+}

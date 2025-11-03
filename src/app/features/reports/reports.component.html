@@ -1,0 +1,53 @@
+<div class="reports">
+  <h2 class="page-title">Employee Reports</h2>
+
+  <div class="controls">
+    <div class="filter-group">
+      <label>Filter by Department:</label>
+      <select [(ngModel)]="selectedDepartment" (change)="filterByDepartment(selectedDepartment)">
+        <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+      </select>
+    </div>
+
+    <div class="sort-group">
+      <label>Sort by:</label>
+      <button
+        class="sort-btn"
+        [class.active]="sortBy === 'name'"
+        (click)="sortEmployees('name')"
+      >
+        Name {{ sortBy === 'name' ? (sortOrder === 'asc' ? '↑' : '↓') : '' }}
+      </button>
+      <button
+        class="sort-btn"
+        [class.active]="sortBy === 'performance'"
+        (click)="sortEmployees('performance')"
+      >
+        Performance {{ sortBy === 'performance' ? (sortOrder === 'asc' ? '↑' : '↓') : '' }}
+      </button>
+      <button
+        class="sort-btn"
+        [class.active]="sortBy === 'department'"
+        (click)="sortEmployees('department')"
+      >
+        Department {{ sortBy === 'department' ? (sortOrder === 'asc' ? '↑' : '↓') : '' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="summary">
+    <p>Showing <strong>{{ filteredEmployees.length }}</strong> employees</p>
+    <p>Average Performance: <strong>{{ getAveragePerformance() }}%</strong></p>
+  </div>
+
+  <div class="employees-grid">
+    <app-card
+      *ngFor="let employee of filteredEmployees"
+      [employee]="employee"
+    ></app-card>
+  </div>
+
+  <div *ngIf="filteredEmployees.length === 0" class="no-results">
+    <p>No employees found matching the selected filters.</p>
+  </div>
+</div>

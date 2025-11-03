@@ -1,0 +1,111 @@
+@import '../../../../styles/variables';
+@import '../../../../styles/mixins';
+
+.employee-card {
+  background: $background-secondary;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-md;
+  padding: $spacing-lg;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+  }
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+}
+
+.employee-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $primary-color, $secondary-color);
+  color: white;
+  @include flex-center;
+  font-size: $font-size-2xl;
+  font-weight: 600;
+}
+
+.employee-info {
+  flex: 1;
+}
+
+.employee-name {
+  font-size: $font-size-xl;
+  font-weight: 600;
+  color: $text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.employee-position {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  margin: 0;
+}
+
+.card-body {
+  margin-bottom: $spacing-lg;
+}
+
+.info-row {
+  @include flex-between;
+  padding: $spacing-sm 0;
+  border-bottom: 1px solid $border-color;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.label {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  font-weight: 500;
+}
+
+.value {
+  font-size: $font-size-sm;
+  color: $text-primary;
+}
+
+.performance-badge {
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $border-radius-sm;
+  font-weight: 600;
+  font-size: $font-size-xs;
+
+  &.excellent {
+    background-color: rgba($success-color, 0.1);
+    color: $success-color;
+  }
+
+  &.good {
+    background-color: rgba($info-color, 0.1);
+    color: $info-color;
+  }
+
+  &.average {
+    background-color: rgba($warning-color, 0.1);
+    color: $warning-color;
+  }
+
+  &.poor {
+    background-color: rgba($error-color, 0.1);
+    color: $error-color;
+  }
+}
+
+.card-actions {
+  display: flex;
+  gap: $spacing-sm;
+
+  button {
+    flex: 1;
+  }
+}

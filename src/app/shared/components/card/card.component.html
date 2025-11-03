@@ -1,0 +1,37 @@
+<div class="employee-card">
+  <div class="card-header">
+    <div class="employee-avatar">
+      {{ employee.name.charAt(0) }}
+    </div>
+    <div class="employee-info">
+      <h3 class="employee-name">{{ employee.name }}</h3>
+      <p class="employee-position">{{ employee.position }}</p>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="info-row">
+      <span class="label">Department:</span>
+      <span class="value">{{ employee.department }}</span>
+    </div>
+    <div class="info-row">
+      <span class="label">Email:</span>
+      <span class="value">{{ employee.email }}</span>
+    </div>
+    <div class="info-row">
+      <span class="label">Hire Date:</span>
+      <span class="value">{{ employee.hireDate | date: 'MMM dd, yyyy' }}</span>
+    </div>
+    <div class="info-row">
+      <span class="label">Performance:</span>
+      <span class="value" [class]="'performance-badge ' + getPerformanceClass(employee.performanceScore)">
+        {{ employee.performanceScore }}% - {{ getPerformanceLevel(employee.performanceScore) }}
+      </span>
+    </div>
+  </div>
+
+  <div class="card-actions" *ngIf="showActions">
+    <button class="btn btn-secondary">View Details</button>
+    <button class="btn btn-primary">Edit</button>
+  </div>
+</div>

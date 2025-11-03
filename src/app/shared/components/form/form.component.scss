@@ -1,0 +1,96 @@
+@import '../../../../styles/variables';
+@import '../../../../styles/mixins';
+
+.form-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.employee-form {
+  background: $background-secondary;
+  padding: $spacing-xl;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-md;
+
+  h2 {
+    margin-bottom: $spacing-xl;
+    color: $text-primary;
+    font-size: $font-size-2xl;
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+
+  @include respond-to('md') {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+
+  label {
+    margin-bottom: $spacing-sm;
+    font-weight: 500;
+    color: $text-primary;
+    font-size: $font-size-sm;
+  }
+
+  input,
+  select {
+    padding: $spacing-sm $spacing-md;
+    border: 1px solid $border-color;
+    border-radius: $border-radius-sm;
+    font-size: $font-size-base;
+    transition: border-color 0.3s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+    }
+
+    &.error {
+      border-color: $error-color;
+    }
+
+    &::placeholder {
+      color: $text-tertiary;
+    }
+  }
+
+  select {
+    cursor: pointer;
+  }
+}
+
+.form-actions {
+  display: flex;
+  gap: $spacing-md;
+  margin-top: $spacing-xl;
+
+  button {
+    flex: 1;
+  }
+}
+
+.error-message {
+  display: block;
+  margin-top: $spacing-xs;
+  font-size: $font-size-sm;
+  color: $error-color;
+}
+
+.success-message {
+  margin-top: $spacing-md;
+  padding: $spacing-md;
+  background-color: rgba($success-color, 0.1);
+  color: $success-color;
+  border-radius: $border-radius-sm;
+  text-align: center;
+  font-weight: 500;
+}

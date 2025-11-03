@@ -1,0 +1,115 @@
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+
+.dashboard {
+  .page-title {
+    font-size: $font-size-3xl;
+    color: $text-primary;
+    margin-bottom: $spacing-xl;
+  }
+
+  .loading-container,
+  .error-container {
+    @include flex-center;
+    flex-direction: column;
+    padding: $spacing-2xl;
+    text-align: center;
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid $border-color;
+      border-top-color: $primary-color;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    p {
+      margin-top: $spacing-md;
+      color: $text-secondary;
+    }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: $spacing-lg;
+    margin-bottom: $spacing-xl;
+  }
+
+  .stat-card {
+    background: linear-gradient(135deg, $primary-color, $secondary-color);
+    color: white;
+    padding: $spacing-xl;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-md;
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+    }
+
+    .stat-icon {
+      font-size: 3rem;
+    }
+
+    .stat-content {
+      h3 {
+        font-size: $font-size-2xl;
+        margin: 0 0 $spacing-xs 0;
+      }
+
+      p {
+        margin: 0;
+        opacity: 0.9;
+        font-size: $font-size-sm;
+      }
+    }
+  }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: $spacing-xl;
+    margin-bottom: $spacing-xl;
+
+    @media (max-width: $breakpoint-md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .chart-wrapper {
+    background: $background-secondary;
+    padding: $spacing-xl;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-md;
+
+    h3 {
+      margin-top: 0;
+      margin-bottom: $spacing-lg;
+      color: $text-primary;
+      font-size: $font-size-xl;
+    }
+  }
+
+  .top-performers {
+    h3 {
+      margin-bottom: $spacing-lg;
+      color: $text-primary;
+      font-size: $font-size-xl;
+    }
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: $spacing-lg;
+  }
+}

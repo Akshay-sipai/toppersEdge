@@ -1,0 +1,101 @@
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+
+.reports {
+  .page-title {
+    font-size: $font-size-3xl;
+    color: $text-primary;
+    margin-bottom: $spacing-xl;
+  }
+
+  .controls {
+    background: $background-secondary;
+    padding: $spacing-lg;
+    border-radius: $border-radius-lg;
+    margin-bottom: $spacing-xl;
+    display: flex;
+    gap: $spacing-xl;
+    flex-wrap: wrap;
+    box-shadow: $shadow-sm;
+  }
+
+  .filter-group,
+  .sort-group {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+
+    label {
+      font-weight: 500;
+      color: $text-primary;
+    }
+
+    select {
+      padding: $spacing-sm $spacing-md;
+      border: 1px solid $border-color;
+      border-radius: $border-radius-sm;
+      font-size: $font-size-base;
+      cursor: pointer;
+
+      &:focus {
+        outline: none;
+        border-color: $primary-color;
+      }
+    }
+  }
+
+  .sort-group {
+    flex: 1;
+    justify-content: flex-end;
+
+    .sort-btn {
+      padding: $spacing-sm $spacing-md;
+      border: 1px solid $border-color;
+      background: white;
+      border-radius: $border-radius-sm;
+      font-size: $font-size-sm;
+      transition: all 0.3s ease;
+
+      &:hover {
+        border-color: $primary-color;
+        color: $primary-color;
+      }
+
+      &.active {
+        background: $primary-color;
+        color: white;
+        border-color: $primary-color;
+      }
+    }
+  }
+
+  .summary {
+    display: flex;
+    gap: $spacing-xl;
+    margin-bottom: $spacing-xl;
+    padding: $spacing-md;
+    background: $background-tertiary;
+    border-radius: $border-radius-md;
+
+    p {
+      margin: 0;
+      color: $text-secondary;
+
+      strong {
+        color: $text-primary;
+      }
+    }
+  }
+
+  .employees-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: $spacing-lg;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: $spacing-2xl;
+    color: $text-secondary;
+  }
+}
